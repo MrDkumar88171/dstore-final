@@ -1,0 +1,370 @@
+<header>
+        <div class="header-inner">
+            <a href="#" class="logo" onclick="showPage('home'); return false;">
+                <div class="logo-icon">α</div>
+                <span class="logo-text">D <span>Store</span></span>
+            </a>
+
+            <div class="header-search" id="headerSearch">
+                <i class="fa-solid fa-search"></i>
+                <input type="text" id="headerSearchInput" placeholder="Search apps..."
+                oninput="handleHeaderSearch(this.value)" onclick="openMobileSearch()">
+                <button class="clear-btn" id="headerClearBtn" onclick="clearHeaderSearch()">✕</button>
+            </div>
+
+            <div class="header-actions">
+                <button class="icon-btn" onclick="showPage('notifications')" title="Notifications">
+                    <i class="fa-regular fa-bell"></i>
+                    <span class="badge-dot" id="notifBadge">0</span>
+                </button>
+                <button class="icon-btn" onclick="openMobileSearch()" id="mobileSearchBtn" title="Search">
+                    <i class="fa-solid fa-search"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    
+    <nav class="nav-tabs">
+        <div class="nav-tabs-inner">
+            <button class="nav-tab active" data-page="home" onclick="showPage('home'); setTab(this)">
+                <i class="fa-solid fa-house"></i> Home
+            </button>
+            <button class="nav-tab" data-page="apps" onclick="showPage('apps'); setTab(this)">
+                <i class="fa-solid fa-th-large"></i> Apps
+            </button>
+            <button class="nav-tab" data-page="notifications" onclick="showPage('notifications'); setTab(this)">
+                <i class="fa-regular fa-bell"></i> Notifications
+            </button>
+            <button class="nav-tab" data-page="profile" onclick="showPage('profile'); setTab(this)">
+                <i class="fa-solid fa-user"></i> About
+            </button>
+        </div>
+    </nav>
+
+    
+    <div class="categories-row" id="categoriesRow">
+        <div class="categories-inner" id="catPillsContainer">
+            <button class="cat-pill active" onclick="filterCategory('all', this)">All</button>
+        </div>
+    </div>
+
+    
+    <div class="main-content">
+
+        
+        <div class="page active" id="homePage">
+            <div class="hero-slider" id="heroSlider">
+                <div class="slider-dots" id="sliderDots"></div>
+            </div>
+
+            <div class="section">
+                <div class="section-header">
+                    <h2 class="section-title"><i class="fa-solid fa-fire"></i> Trending Now</h2>
+                    <span class="see-more" onclick="showPage('apps')">View All</span>
+                </div>
+                <div class="h-carousel" id="trendingCarousel"></div>
+            </div>
+
+            <div class="section">
+                <div class="section-header">
+                    <h2 class="section-title"><i class="fa-solid fa-star"></i> Featured Apps</h2>
+                </div>
+                <div class="h-carousel" id="featuredCarousel"></div>
+            </div>
+
+            <div class="section">
+                <div class="section-header">
+                    <h2 class="section-title"><i class="fa-solid fa-sparkles"></i> New Arrivals</h2>
+                </div>
+                <div class="h-carousel" id="newCarousel"></div>
+            </div>
+        </div>
+
+        
+        <div class="page" id="appsPage">
+            <div class="section">
+                <div class="section-header">
+                    <h2 class="section-title"><i class="fa-solid fa-th-large"></i> All Apps</h2>
+                </div>
+                <div class="app-grid" id="appsGrid"></div>
+            </div>
+        </div>
+
+        
+        <div class="page" id="notificationsPage">
+            <div class="notif-page-header">
+                <h2><i class="fa-regular fa-bell"></i> Notifications</h2>
+                <div class="notif-actions">
+                    <button onclick="markAllRead()">Mark all read</button>
+                </div>
+            </div>
+            <div class="notif-list-page" id="notifListPage">
+                <div class="notif-empty-page">
+                    <i class="fa-regular fa-bell-slash"></i>
+                    <p>No notifications</p>
+                </div>
+            </div>
+        </div>
+
+        
+        <div class="page" id="profilePage">
+            <div class="about-hero">
+                <div class="about-icon">α</div>
+                <h1> D Store</h1>
+                <p>Your trusted destination for discovering amazing apps, curated with care.</p>
+            </div>
+
+            <div class="about-card">
+                <h2><i class="fa-solid fa-bolt"></i> Our Mission</h2>
+                <p>
+                    D Store was created to make app discovery simple, fun, and reliable.
+                    We believe that everyone should have access to the best digital experiences — from
+                    productivity tools to entertainment, education to utilities.
+                </p>
+                <p style="margin-top:10px;">
+                    Our platform brings together thousands of apps in a clean, modern interface, powered by
+                    real-time data so you always get the latest information.
+                </p>
+            </div>
+
+            <div class="about-card">
+                <h2><i class="fa-solid fa-list-check"></i> What We Offer</h2>
+                <div class="feature-grid">
+                    <div class="f-item"><i class="fa-solid fa-magnifying-glass"></i><span>Smart Search</span></div>
+                    <div class="f-item"><i class="fa-solid fa-bolt"></i><span>Real-time Updates</span></div>
+                    <div class="f-item"><i class="fa-solid fa-star"></i><span>Curated Collections</span></div>
+                    <div class="f-item"><i class="fa-solid fa-mobile-screen"></i><span>Responsive Design</span></div>
+                    <div class="f-item"><i class="fa-solid fa-shield"></i><span>Verified Safety</span></div>
+                    <div class="f-item"><i class="fa-solid fa-circle-down"></i><span>Direct Downloads</span></div>
+                </div>
+            </div>
+
+            <div class="about-card">
+                <h2><i class="fa-solid fa-code"></i> Developer</h2>
+                <div class="about-dev">
+                    <div class="dev-avatar">D</div>
+                    <div class="dev-info">
+                        <h4>ItzD (Deepak)</h4>
+                        <p>Full-stack developer · UI/UX designer</p>
+                        <p style="font-size:12px;color:var(--text2);margin-top:2px;">
+                            Built with ❤️ using HTML, CSS, JavaScript &amp; Firebase
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            
+            <div class="download-app-card">
+                <div class="dac-badge"><i class="fa-solid fa-mobile-screen-button"></i> Official App</div>
+                <div class="dac-title"><i class="fa-solid fa-download"></i> Download D Store App</div>
+                <div class="dac-sub">Get the full experience on your Android device — faster, smoother, and always up-to-date.</div>
+                <div class="dac-features">
+                    <span><i class="fa-solid fa-bolt"></i> Lightweight</span>
+                    <span><i class="fa-solid fa-shield"></i> Secure</span>
+                    <span><i class="fa-solid fa-bell"></i> Real-time Alerts</span>
+                    <span><i class="fa-solid fa-offline"></i> Offline Mode</span>
+                </div>
+                <button class="dac-btn" onclick="downloadOfficialApp()">
+                    <i class="fa-solid fa-download"></i>
+                    <span>
+                        Download APK
+                        <span class="dac-btn-sub">v2.0.1 · 16 MB</span>
+                    </span>
+                </button>
+                <div class="dac-version">
+                    <span><i class="fa-regular fa-circle-check"></i> Android 5.0+</span>
+                    <span><i class="fa-regular fa-star"></i> 4.8 rating</span>
+                    <span><i class="fa-regular fa-user"></i> 14K+ downloads</span>
+                </div>
+            </div>
+
+            
+            <div class="about-card" style="border-color:var(--primary);border-width:2px;">
+                <h2><i class="fa-solid fa-file-lines"></i> Important Documents</h2>
+                <p style="margin-bottom:12px;">
+                    View our legal and policy documents to understand how we protect your data and your rights.
+                    These documents are fully compliant with Google AdSense policies.
+                </p>
+                <button class="documents-btn" onclick="openDocumentsModal()">
+                    <i class="fa-solid fa-folder-open"></i> View Documents
+                </button>
+            </div>
+        </div>
+
+        
+        <div class="page" id="searchPage">
+            <div class="search-page-bar">
+                <i class="fa-solid fa-search"></i>
+                <input type="text" id="searchInput" placeholder="Search apps..." oninput="doSearch(this.value)">
+                <button class="search-clear" id="searchClearBtn" onclick="clearSearch()">✕</button>
+            </div>
+            <div id="searchResults">
+                <div class="search-empty">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <p>Search for apps</p>
+                    <small>Find tools, games, and more</small>
+                </div>
+            </div>
+        </div>
+
+        
+        <div class="page" id="detailPage">
+            
+            <div class="detail-header">
+                <button class="back-btn" onclick="goBackFromDetail()">
+                    <i class="fa-solid fa-arrow-left"></i>
+                </button>
+                <span class="detail-title">ItzD<span>(Deepak)</span></span>
+                <button class="share-btn" onclick="shareCurrentApp()">
+                    <i class="fa-regular fa-share-from-square"></i>
+                </button>
+            </div>
+
+            
+            <div class="loading-state" id="detailLoadingState">
+                <div class="loader"></div>
+                <p>Loading app details...</p>
+            </div>
+
+            
+            <div class="empty-state-detail" id="detailEmptyState" style="display:none;">
+                <i class="fa-solid fa-circle-exclamation"></i>
+                <p>No app data found</p>
+                <small>Please go back and select an app from the store</small>
+                <button class="btn-go-home" onclick="goBackFromDetail()">
+                    <i class="fa-solid fa-arrow-left"></i> Back to Store
+                </button>
+            </div>
+
+            
+            <div id="detailContent" style="display:none;"></div>
+        </div>
+
+    </div>
+
+    
+    <div class="bottom-nav">
+        <div class="bottom-nav-inner">
+            <button class="bnav-btn active" onclick="showPage('home'); setBNav(this)">
+                <i class="fa-solid fa-house"></i>
+                <span class="bnav-label">Home</span>
+            </button>
+            <button class="bnav-btn" onclick="showPage('apps'); setBNav(this)">
+                <i class="fa-solid fa-th-large"></i>
+                <span class="bnav-label">Apps</span>
+            </button>
+            <button class="bnav-btn" onclick="showPage('search'); setBNav(this); setTimeout(()=>document.getElementById('searchInput').focus(),100)">
+                <i class="fa-solid fa-search"></i>
+                <span class="bnav-label">Search</span>
+            </button>
+            <button class="bnav-btn" onclick="showPage('notifications'); setBNav(this)">
+                <i class="fa-regular fa-bell"></i>
+                <span class="bnav-label">Updates</span>
+            </button>
+            <button class="bnav-btn" onclick="showPage('profile'); setBNav(this)">
+                <i class="fa-solid fa-user"></i>
+                <span class="bnav-label">About</span>
+            </button>
+        </div>
+    </div>
+
+    
+    <div class="doc-modal-overlay" id="documentsModal" onclick="handleDocModalClick(event)">
+        <div class="doc-modal-sheet" id="docModalSheet" onclick="event.stopPropagation();">
+            <div class="doc-modal-header">
+                <h3><i class="fa-solid fa-file-lines"></i> Important Documents</h3>
+                <button class="doc-modal-close" onclick="closeDocumentsModal()">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div class="doc-modal-body" id="docModalBody">
+                
+                <div id="docListView">
+                    <div class="doc-item" onclick="showDocContent('privacy')">
+                        <div class="doc-icon"><i class="fa-solid fa-shield-halved"></i></div>
+                        <div class="doc-info">
+                            <div class="doc-name">Privacy Policy</div>
+                            <div class="doc-desc">How we collect, use, and protect your data — GDPR &amp; CCPA compliant</div>
+                        </div>
+                        <div class="doc-arrow"><i class="fa-solid fa-chevron-right"></i></div>
+                    </div>
+                    <div class="doc-item" onclick="showDocContent('terms')">
+                        <div class="doc-icon"><i class="fa-solid fa-scale-balanced"></i></div>
+                        <div class="doc-info">
+                            <div class="doc-name">Terms &amp; Conditions</div>
+                            <div class="doc-desc">Rules and guidelines for using D Store</div>
+                        </div>
+                        <div class="doc-arrow"><i class="fa-solid fa-chevron-right"></i></div>
+                    </div>
+                    <div class="doc-item" onclick="showDocContent('cookies')">
+                        <div class="doc-icon"><i class="fa-solid fa-cookie-bite"></i></div>
+                        <div class="doc-info">
+                            <div class="doc-name">Cookie Policy</div>
+                            <div class="doc-desc">How we use cookies and tracking technologies</div>
+                        </div>
+                        <div class="doc-arrow"><i class="fa-solid fa-chevron-right"></i></div>
+                    </div>
+                    <div class="doc-item" onclick="showDocContent('eula')">
+                        <div class="doc-icon"><i class="fa-solid fa-file-signature"></i></div>
+                        <div class="doc-info">
+                            <div class="doc-name">EULA</div>
+                            <div class="doc-desc">End User License Agreement for D Store apps</div>
+                        </div>
+                        <div class="doc-arrow"><i class="fa-solid fa-chevron-right"></i></div>
+                    </div>
+                    <div class="doc-item" onclick="showDocContent('disclaimer')">
+                        <div class="doc-icon"><i class="fa-solid fa-triangle-exclamation"></i></div>
+                        <div class="doc-info">
+                            <div class="doc-name">Disclaimer</div>
+                            <div class="doc-desc">Limitations of liability and warranties</div>
+                        </div>
+                        <div class="doc-arrow"><i class="fa-solid fa-chevron-right"></i></div>
+                    </div>
+                    <div class="doc-item" onclick="showDocContent('contact')">
+                        <div class="doc-icon"><i class="fa-solid fa-envelope"></i></div>
+                        <div class="doc-info">
+                            <div class="doc-name">Contact Information</div>
+                            <div class="doc-desc">How to reach us for support or inquiries</div>
+                        </div>
+                        <div class="doc-arrow"><i class="fa-solid fa-chevron-right"></i></div>
+                    </div>
+                </div>
+
+                
+                <div id="docContentViewer" class="doc-content-viewer">
+                    <div class="doc-back" onclick="backToDocList()">
+                        <i class="fa-solid fa-arrow-left"></i> Back to Documents
+                    </div>
+                    <div class="doc-content-title" id="docContentTitle"></div>
+                    <div class="doc-content-body" id="docContentBody"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    
+    <div class="mobile-search-overlay" id="mobileSearchOverlay">
+        <button class="close-search" onclick="closeMobileSearch()"><i class="fa-solid fa-xmark"></i></button>
+        <div class="search-bar-mobile">
+            <i class="fa-solid fa-search"></i>
+            <input type="text" id="mobileSearchInput" placeholder="Search apps..."
+            oninput="handleMobileSearch(this.value)" autofocus>
+            <button class="clear-btn" id="mobileClearBtn" onclick="clearMobileSearch()">✕</button>
+        </div>
+        <div class="search-results-mobile" id="mobileSearchResults">
+            <div class="search-empty">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <p>Search for apps</p>
+                <small>Find tools, games, and more</small>
+            </div>
+        </div>
+    </div>
+
+    
+    <div class="toast" id="toast"></div>
+
+    
+    
+
+</body>
